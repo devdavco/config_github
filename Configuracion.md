@@ -1,44 +1,22 @@
-## Configurar computadora con GitHub  
+1. Genera una clave SSH:
 
-### Configuración SSH para Windows (WSL/Linux)
+   Abre tu terminal.
+   Ejecuta: ```bash ssh-keygen -t ed25519 -C "tu_correo@example.com" ``` y sigue las instrucciones para crear la clave.
 
-1.  Generar el par de llaves
+2. Inicia el agente SSH:
 
-Abre tu terminal y ejecuta:
+    Ejecuta: ```bash eval "$(ssh-agent -s)". ```
+    Luego, agrega tu clave privada: ```bash ssh-add ~/.ssh/id_ed25519.```
 
-```bash
-ssh-keygen -t ed25519 -C "tu_email@ejemplo.com"
-```
-- Presiona Enter para aceptar la ubicación por defecto.
-- Ingresa una contraseña (opcional, pero recomendada) y confírmala.
+4. Copia la clave pública:
 
-2. Iniciar el agente SSH
+    Usa ```bash cat ~/.ssh/id_ed25519.pub``` para visualizarla y cópiala.
 
-```bash
-eval "$(ssh-agent -s)"
-```
+5. Añade la clave a GitHub:
 
-3. Agregar la llave al agente
+    Ve a GitHub, en "Settings" > "SSH and GPG keys", y selecciona "New SSH key". Pega tu clave pública.
 
-```bash
-ssh-add ~/.ssh/id_ed25519
-```
-(Ingresa la contraseña que definiste en el paso 1).
+6. Prueba la conexión:
 
-4. Copiar la llave pública
+    Ejecuta: ```bash ssh -T git@github.com.``` Deberías ver un mensaje de éxito.
 
-```bash
-cat ~/.ssh/id_ed25519.pub
-```
-Copia todo el texto que aparece en pantalla (empieza por ssh-ed25519 y termina con tu correo).
-
-5. Registrar en GitHub
-* Ve a GitHub > Settings > SSH and GPG keys.
-* Haz clic en New SSH key.
-* Pega tu llave y dale un nombre identificativo (ej: "Mi PC Windows").
-
-6. Verificar conexión
-
-```bash
-ssh -T git@github.com
-```
